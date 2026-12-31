@@ -1,3 +1,28 @@
+# Book Review App with Docker Compose
+
+I containerised and ran this three-tier app (Next.js, Express, MySQL) with Docker Compose on an Azure VM, for Week 11 of the DevOps Micro Internship.
+
+The app is by [Pravin Mishra](https://github.com/pravinmishraaws/book-review-app). The Docker Compose setup is mine.
+
+**What I did**
+
+- Wrote the `docker-compose.yml` for the three services: MySQL, backend and frontend.
+- Added a MySQL health check, so the backend starts only when the database is ready.
+- Kept the MySQL port private, so it can't be reached from outside.
+- Moved passwords and settings into a `.env` file that isn't in Git, with a safe `.env.example`.
+- Moved the backend image from `node:18` to the smaller `node:20-alpine`.
+- Used a named volume, and tested that the data survives `docker compose down`.
+
+**How to run it**
+
+1. Copy `.env.example` to `.env` and fill in your values.
+2. Run `docker compose up -d --build`.
+3. Open `http://<VM_PUBLIC_IP>:3000`.
+
+The original project README is below.
+
+---
+
 # Book Review App
 
 ## Overview
