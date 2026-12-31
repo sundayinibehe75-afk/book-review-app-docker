@@ -11,6 +11,8 @@ COPY package*.json ./
 RUN npm install
 
 # Copy the rest of the application files
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 COPY . .
 
 # Expose the Next.js port
